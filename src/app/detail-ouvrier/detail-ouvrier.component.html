@@ -1,0 +1,186 @@
+<div class="container" *ngIf="ouvrier">
+
+    <!-- En-tête avec bouton retour -->
+    <div class="entete-detail">
+        <a routerLink="/liste" class="btn-retour">← Retour à la liste</a>
+        <h2>Détail de l'ouvrier</h2>
+    </div>
+
+    <!-- CARTE PRINCIPALE (Inchangée) -->
+    <div class="carte-principale">
+        <!-- ... (Votre code de la carte principale reste identique) ... -->
+        <div class="profil">
+            <div class="avatar">👷</div>
+            <div class="infos-profil">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+    <div style="display: flex; align-items: center; gap: 10px;">
+        <h2 style="margin: 0;">{{ ouvrier.nom }}</h2>
+        
+        <!-- NOUVEAU : Cercle de statut style Facebook -->
+        <span class="status-circle" 
+              [ngClass]="{'actif': ouvrier.statut === 'actif', 'inactif': ouvrier.statut === 'inactif'}"
+              [title]="ouvrier.statut === 'actif' ? 'Actif' : 'Inactif'">
+            {{ ouvrier.statut === 'actif' ? '✓' : '✕' }}
+        </span>
+    </div>
+                    <button class="btn-modifier-profil" (click)="ouvrirModaleModif()"
+                        title="Modifier le profil">✏️</button>
+                         <button class="btn-modifier-profil" (click)="ouvrirModaleExport()" title="Exporter en PDF" style="color: #ef4444; border-color: #fca5a5; background: #fef2f2;">📄 Export Paie</button>
+                </div>
+                <p><strong>CIN :</strong> {{ ouvrier.cin }}</p>
+                <p><strong>Téléphone :</strong> {{ ouvrier.tel }}</p>
+                <p><strong>Prix journalier :</strong> {{ ouvrier.prixJournalier }} Dt</p>
+                <div style="margin-top: 15px; display: flex; gap: 10px;">
+                    <button class="btn-prime" (click)="ouvrirModalePrime()">💵 Ajouter une prime</button>
+                    <button class="btn-honoraire" (click)="ouvrirModaleHonoraire()">🤝 Payer honoraire</button>
+                </div>
+            </div>
+        </div>
+        <div class="chiffres">
+            <div class="ligne-chiffre"><span class="icone">📅</span>
+                <div><span class="label">Jours travaillés</span><span class="valeur">{{ ouvrier.joursTravailles
+                        }}</span></div>
+            </div>
+            <div class="ligne-chiffre"><span class="icone">💸</span>
+                <div><span class="label">Solde donné</span><span class="valeur vert">{{ ouvrier.soldeDonne }} Dt</span>
+                </div>
+            </div>
+            <div class="ligne-chiffre"><span class="icone">📅</span>
+                <div><span class="label">Jours non travaillés</span><span class="valeur">{{ ouvrier.joursNonTravailles
+                        }}</span></div>
+            </div>
+            <div class="ligne-chiffre"><span class="icone">💸</span>
+                <div><span class="label">Solde Restant</span><span
+                        class="valeur vert">{{ouvrier.soldeTotal-ouvrier.soldeDonne }} Dt</span></div>
+            </div>
+            <div class="ligne-chiffre"><span class="icone">💰</span>
+                <div><span class="label">Solde total</span><span class="valeur vert">{{ ouvrier.soldeTotal }} Dt</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CORRECTION : Remettre le conteneur avec la classe 'tableau-scroll' -->
+    <div class="tableau-scroll">
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Type</th>
+                    <th>Détails</th>
+                    <th style="text-align: right;">Montant</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let item of historiqueFiltre">
+                    <td>{{ item.date }}</td>
+                    <td>
+                        <span class="badge-type" [ngClass]="item.type">
+                            {{ item.type }}
+                        </span>
+                    </td>
+                    <td>
+                        <span>{{ item.description }}</span>
+                    </td>
+                    <td style="text-align: right;" [ngClass]="{
+                            'montant-vert': item.type !== 'honoraire' && item.montant > 0, 
+                            'text-rouge': item.type === 'honoraire'
+                        }">
+                        {{ item.montant > 0 ? '+' : '' }}{{ item.montant }} Dt
+                    </td>
+                </tr>
+                <tr *ngIf="historiqueFiltre.length === 0">
+                    <td colspan="4" style="text-align: center; padding: 20px;">Aucun historique trouvé.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+
+ 
+
+<!-- (Les modales restent inchangées) -->
+<!-- POPUP PRIME -->
+<div class="modale-overlay" *ngIf="afficherModalePrime">
+    <div class="modale-contenu">
+        <h3>Ajouter une prime</h3>
+        <div style="text-align: left; margin-top: 20px;">
+            <label style="font-size: 13px; font-weight: bold; color: #555;">Montant de la prime (Dt)</label>
+            <input type="number" [(ngModel)]="montantPrime"
+                style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px; margin-bottom: 15px;">
+            <label style="font-size: 13px; font-weight: bold; color: #555;">Description</label>
+            <input type="text" [(ngModel)]="descriptionPrime" placeholder="Ex: Prime de rendement"
+                style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+        </div>
+        <div class="modale-boutons" style="margin-top: 25px;">
+            <button class="btn-fermer" (click)="fermerModalePrime()">Annuler</button>
+            <button class="btn-present" (click)="ajouterPrime()" style="background-color: #3b82f6;">Enregistrer</button>
+        </div>
+    </div>
+</div>
+
+<!-- POPUP DE MODIFICATION -->
+<div class="modale-overlay" *ngIf="afficherModaleModif">
+    <div class="modale-contenu" style="width: 500px;">
+        <h3>Modifier l'ouvrier</h3>
+        <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 20px; text-align: left;">
+            <div><label>Nom et prénom</label><input type="text" [(ngModel)]="ouvrierEnModification.nom"></div>
+            <div><label>CIN</label><input type="text" [(ngModel)]="ouvrierEnModification.cin"></div>
+            <div><label>Téléphone</label><input type="text" [(ngModel)]="ouvrierEnModification.tel"></div>
+            <div><label>Prix journalier (Dt)</label><input type="number"
+                    [(ngModel)]="ouvrierEnModification.prixJournalier"></div>
+        </div>
+        <div style="margin-top: 20px; padding-top: 15px; border-top: 1px solid #eee;">
+            <button *ngIf="ouvrierEnModification.statut === 'inactif'" class="btn-present"
+                (click)="changerStatutOuvrier()" style="width: 100%; padding: 10px;">Activer cet ouvrier</button>
+            <button *ngIf="ouvrierEnModification.statut === 'actif'" class="btn-absent" (click)="changerStatutOuvrier()"
+                style="width: 100%; padding: 10px;">Désactiver cet ouvrier</button>
+        </div>
+        <div class="modale-boutons" style="margin-top: 25px;">
+            <button class="btn-fermer" (click)="fermerModaleModif()">Annuler</button>
+            <button class="btn-bleu" (click)="sauvegarderModification()">Enregistrer</button>
+        </div>
+    </div>
+</div>
+
+<!-- POPUP HONORAIRE -->
+<div class="modale-overlay" *ngIf="afficherModaleHonoraire">
+    <div class="modale-contenu">
+        <h3>Payer un honoraire</h3>
+        <div style="text-align: left; margin-top: 20px;">
+            <label style="font-size: 13px; font-weight: bold; color: #555;">Date du paiement</label>
+            <input type="date" [(ngModel)]="dateHonoraire"
+                style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px; margin-bottom: 15px;">
+            <label style="font-size: 13px; font-weight: bold; color: #555;">Montant (Dt)</label>
+            <input type="number" [(ngModel)]="montantHonoraire"
+                style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+        </div>
+        <div class="modale-boutons" style="margin-top: 25px;">
+            <button class="btn-fermer" (click)="fermerModaleHonoraire()">Annuler</button>
+            <button class="btn-bleu" (click)="ajouterHonoraire()">Enregistrer</button>
+        </div>
+    </div>
+</div>
+<!-- POPUP EXPORT PDF -->
+<div class="modale-overlay" *ngIf="afficherModaleExport">
+    <div class="modale-contenu" style="width: 400px;">
+        <h3>Exporter en PDF</h3>
+        <p style="color: #64748b; font-size: 14px; margin-bottom: 20px;">Sélectionnez la période pour l'historique.</p>
+        
+        <div style="display: flex; flex-direction: column; gap: 15px; text-align: left;">
+            <div class="champ">
+                <label>Date de début (optionnel)</label>
+                <input type="date" [(ngModel)]="dateDebutExport">
+            </div>
+            <div class="champ">
+                <label>Date de fin (optionnel)</label>
+                <input type="date" [(ngModel)]="dateFinExport">
+            </div>
+        </div>
+
+        <div class="modale-boutons" style="margin-top: 25px;">
+            <button class="btn-fermer" (click)="fermerModaleExport()">Annuler</button>
+            <button class="btn-bleu" (click)="exporterPDF()">Télécharger le PDF</button>
+        </div>
+    </div>
+</div>

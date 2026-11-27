@@ -1,0 +1,144 @@
+<div class="container">
+  <div class="entete">
+    <div>
+      <h2>Banque</h2>
+      <p class="sous-titre">Vue globale des mouvements ({{ mouvements.length }})</p>
+    </div>
+
+  </div>
+
+  <!-- BARRE DE FILTRES AVANCÉS -->
+    <div class="filtres-avances">
+    <div class="champ-filtre">
+      <label>Type</label>
+      <select [(ngModel)]="filtreType">
+        <option value="Tous">Tous les types</option>
+        <option value="Facture">Factures</option>
+        <option value="Transaction">Transactions</option>
+        <option value="Paiement Ouvrier">Paiements Ouvriers</option>
+        <option value="Charge Véhicule">Charges Véhicules</option>
+      </select>
+    </div>
+
+     <div class="champ-filtre">
+      <label>Du</label>
+      <input type="date" [(ngModel)]="filtreDateDebut">
+    </div>
+
+    <div class="champ-filtre">
+      <label>Au</label>
+      <input type="date" [(ngModel)]="filtreDateFin">
+    </div>
+
+     <!-- BOUTONS SOUS LES FILTRES -->
+    <div class="champ-filtre action-filtre">
+      <div style="display: flex; gap: 10px; justify-content: flex-end; width: 100%;">
+        <button class="btn-reset" (click)="filtreType='Tous'; filtreDateDebut=''; filtreDateFin=''">
+          Réinitialiser
+        </button>
+        <button class="btn-export" (click)="ouvrirModaleExport()">📄 Exporter PDF</button>
+      </div>
+    </div>
+  </div>
+  <!-- TABLEAU -->
+  <div class="tableau-scroll">
+    <table>
+      <thead>
+        <tr>
+          
+          <th>Date</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th style="text-align: right;">Montant</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let m of mouvementsFiltres; let i = index">
+         
+          <td>{{ m.date }}</td>
+          <td>
+            <span class="badge-type" 
+                  [ngClass]="{
+                    'badge-orange': m.type === 'Facture',
+                    'badge-vert': m.type === 'Transaction',
+                    'badge-rouge': m.type === 'Paiement Ouvrier' || m.type === 'Charge Véhicule'
+                  }">
+              {{ m.type }}
+            </span>
+          </td>
+          <td>{{ m.description }}</td>
+          <td style="text-align: right;" 
+              [ngClass]="{
+                'text-vert': m.type === 'Transaction',
+                'text-orange': m.type === 'Facture',
+                'text-rouge': m.type === 'Paiement Ouvrier' || m.type === 'Charge Véhicule'
+              }">
+            {{ (m.type === 'Facture' || m.type === 'Transaction') ? '+' : '-' }}{{ m.montant }} Dt
+          </td>
+        </tr>
+        <tr *ngIf="mouvementsFiltres.length === 0">
+          <td colspan="6" style="text-align: center; padding: 30px; color: #64748b;">Aucun mouvement trouvé.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- CARTES BASSES -->
+  <div class="stats-container">
+    <div class="carte-stat orange">
+      <span class="icone">📄</span>
+      <div>
+        <span class="label">Potentiel (Factures)</span>
+        <span class="valeur">{{ potentiel }} Dt</span>
+      </div>
+    </div>
+    <div class="carte-stat vert">
+      <span class="icone">🏦</span>
+      <div>
+        <span class="label">Total Réel (Transactions)</span>
+        <span class="valeur">{{ totalTransactions }} Dt</span>
+      </div>
+    </div>
+    <div class="carte-stat rouge">
+      <span class="icone">💸</span>
+      <div>
+        <span class="label">Total Dépenses (Charges + Ouvriers)</span>
+        <span class="valeur">{{ totalDepenses }} Dt</span>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- POPUP EXPORT PDF -->
+<div class="modale-overlay" *ngIf="afficherModaleExport">
+  <div class="modale-contenu" style="width: 400px;">
+    <h3>Exporter en PDF</h3>
+    <p style="color: #64748b; font-size: 14px; margin-bottom: 20px;">Sélectionnez la période et le type.</p>
+    
+    <div style="display: flex; flex-direction: column; gap: 15px; text-align: left;">
+      <div class="champ">
+        <label>Type de mouvement</label>
+        <select [(ngModel)]="filtreExportType">
+          <option value="Tous">Tous les types</option>
+          <option value="Facture">Factures</option>
+          <option value="Transaction">Transactions</option>
+          <option value="Paiement Ouvrier">Paiements Ouvriers</option>
+          <option value="Charge Véhicule">Charges Véhicules</option>
+        </select>
+      </div>
+
+      <div class="champ">
+        <label>Date de début (optionnel)</label>
+        <input type="date" [(ngModel)]="dateDebutExport">
+      </div>
+      <div class="champ">
+        <label>Date de fin (optionnel)</label>
+        <input type="date" [(ngModel)]="dateFinExport">
+      </div>
+    </div>
+
+    <div class="modale-boutons" style="margin-top: 25px;">
+      <button class="btn-fermer" (click)="fermerModaleExport()">Annuler</button>
+      <button class="btn-bleu" style="background-color: #ef4444;" (click)="exporterPDF()">Télécharger le PDF</button>
+    </div>
+  </div>
+</div>

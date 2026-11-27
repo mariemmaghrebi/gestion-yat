@@ -1,0 +1,156 @@
+<div class="container">
+  <nav style="padding: 20px; display: flex; gap: 20px; margin-bottom: 20px;">
+   <h2>Liste des ouvriers</h2>
+  </nav>
+  
+  <div class="card tableau-container">
+    
+    <div class="entete-page">
+      <div class="colonne-gauche">
+         <div class="onglets">
+    <button [class.active]="filtreStatut === 'actif'" (click)="changerFiltre('actif')">Ouvriers Actifs</button>
+    <button [class.active]="filtreStatut === 'inactif'" (click)="changerFiltre('inactif')">Ouvriers Inactifs</button>
+  </div>
+        
+        <div class="recherche">
+          <input type="text" placeholder="Rechercher par nom ou prénom..." [(ngModel)]="termeRecherche">
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn-bleu" (click)="ouvrirModaleAjout()">+ Ajouter un ouvrier</button>
+      </div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Nom et prénom</th>
+          <th>CIN</th>
+          <th>Téléphone</th>
+          <th>Statut</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let ouvrier of ouvriersFiltres"> 
+          <td><strong>{{ ouvrier.nom }}</strong></td>
+          <td>{{ ouvrier.cin }}</td>
+          <td>{{ ouvrier.tel }}</td>
+          <td>
+            <span class="badge" [ngClass]="{'actif': ouvrier.statut === 'actif', 'inactif': ouvrier.statut === 'inactif'}">
+              {{ ouvrier.statut }}
+            </span>
+          </td>
+          <td>
+            <a [routerLink]="['/ouvrier', ouvrier._id]" class="btn-action btn-voir" title="Voir les détails" style="text-decoration: none;">👁️</a>
+            <!-- La montre est toujours visible -->
+            <button class="btn-action btn-pointer" (click)="ouvrirModalePointage(ouvrier)" title="Pointer">🕒</button>
+          </td>
+        </tr>
+        <tr *ngIf="ouvriersFiltres.length === 0">
+          <td colspan="5" style="text-align: center;">Aucun ouvrier trouvé.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ========================================== -->
+<!-- MODALES (POPUPS)                           -->
+<!-- ========================================== -->
+
+<!-- 1. POPUP DE POINTAGE -->
+<div class="modale-overlay" *ngIf="afficherModale">
+  <div class="modale-contenu">
+    <h3>Pointage</h3>
+    <p>Ouvrier : <strong>{{ ouvrierSelectionne?.nom }}</strong></p>
+    
+    <!-- Champ Date -->
+    <div class="champ" style="margin-top: 15px; text-align: left;">
+      <label>Date du pointage :</label>
+      <input type="date" [(ngModel)]="datePointage" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; margin-top: 5px;">
+    </div>
+
+    <!-- Liste des centres -->
+    <div class="champ" style="margin-top: 15px; text-align: left;">
+      <label>Choisir le centre :</label>
+      <select [(ngModel)]="centreSelectionne" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; margin-top: 5px;">
+        <option value="" disabled>-- Sélectionner un centre --</option>
+        <option *ngFor="let c of centres" [value]="c.nom">{{ c.nom }}</option>
+      </select>
+    </div>
+
+    <div class="modale-boutons" style="margin-top: 25px;">
+      <button class="btn-present" (click)="pointerPresent()">Présent</button>
+      <button class="btn-absent" (click)="pointerAbsent()">Absent</button>
+    </div>
+    
+    <button class="btn-fermer" (click)="fermerModale()">Annuler</button>
+  </div>
+</div>
+
+<!-- 2. POPUP DE MODIFICATION -->
+<div class="modale-overlay" *ngIf="afficherModaleModif">
+  <div class="modale-contenu" style="width: 500px;">
+    <h3>Modifier l'ouvrier</h3>
+    <div class="formulaire-vertical" style="margin-top: 20px;">
+      <div class="champ">
+        <label>Nom et prénom</label>
+        <input type="text" [(ngModel)]="ouvrierEnModification.nom">
+      </div>
+      <div class="champ">
+        <label>CIN</label>
+        <input type="text" [(ngModel)]="ouvrierEnModification.cin">
+      </div>
+      <div class="champ">
+        <label>Téléphone</label>
+        <input type="text" [(ngModel)]="ouvrierEnModification.tel">
+      </div>
+      <div class="champ">
+        <label>Prix journalier (Dt)</label>
+        <input type="number" [(ngModel)]="ouvrierEnModification.prixJournalier">
+      </div>
+    </div>
+
+    <div style="margin-top: 20px; padding-top: 15px; border-top: 1px solid #eee;">
+      <button *ngIf="ouvrierEnModification?.statut === 'inactif'" class="btn-present" (click)="changerStatutOuvrier()" style="width: 100%; padding: 10px;">Activer cet ouvrier</button>
+      <button *ngIf="ouvrierEnModification?.statut === 'actif'" class="btn-absent" (click)="changerStatutOuvrier()" style="width: 100%; padding: 10px;">Désactiver cet ouvrier</button>
+    </div>
+
+    <div class="modale-boutons" style="margin-top: 25px;">
+      <button class="btn-fermer" (click)="fermerModaleModif()">Annuler</button>
+      <button class="btn-bleu" (click)="sauvegarderModification()">Enregistrer les modifications</button>
+    </div>
+  </div>
+</div>
+
+<!-- 3. POPUP D'AJOUT D'OUVRIER -->
+<div class="modale-overlay" *ngIf="afficherModaleAjout">
+  <div class="modale-contenu" style="width: 450px;">
+    <h3>Ajouter un ouvrier</h3>
+    
+    <div class="formulaire-vertical" style="margin-top: 20px;">
+      <div class="champ">
+        <label>Nom et prénom</label>
+        <input type="text" [(ngModel)]="nouvelOuvrier.nom" placeholder="Ex: Ahmed Ben Ali">
+      </div>
+      <div class="champ">
+        <label>CIN</label>
+        <input type="text" [(ngModel)]="nouvelOuvrier.cin" placeholder="Ex: 12345678">
+      </div>
+      <div class="champ">
+        <label>Téléphone</label>
+        <input type="text" [(ngModel)]="nouvelOuvrier.tel" placeholder="Ex: 98 123 456">
+      </div>
+      <div class="champ">
+        <label>Prix journalier (Dt)</label>
+        <input type="number" [(ngModel)]="nouvelOuvrier.prixJournalier" placeholder="Ex: 60.00">
+      </div>
+    </div>
+
+    <div class="modale-boutons" style="margin-top: 25px;">
+      <button class="btn-fermer" (click)="fermerModaleAjout()">Annuler</button>
+      <button class="btn-bleu" (click)="ajouterOuvrier()">+ Ajouter l'ouvrier</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,44 @@
+<div class="container">
+  <div class="entete">
+    <a routerLink="/transactions/liste" class="btn-retour">← Retour à la liste</a>
+    <h2>Ajouter une transaction</h2>
+  </div>
+
+  <div class="card formulaire">
+    <form (ngSubmit)="ajouterTransaction()">
+      
+      <!-- Le conteneur vertical -->
+      <div class="formulaire-vertical">
+        
+        <div class="champ">
+          <label>Type de transaction</label>
+          <select [(ngModel)]="nouvelleTransaction.type" name="type">
+            <option value="Virement">Virement</option>
+            <option value="Chèque">Chèque</option>
+          </select>
+        </div>
+
+        <div class="champ">
+          <label>Date</label>
+          <input type="date" [(ngModel)]="nouvelleTransaction.date" name="date" required>
+        </div>
+
+        <div class="champ">
+          <label>Montant (Dt)</label>
+          <input type="number" [(ngModel)]="nouvelleTransaction.montant" name="montant" required placeholder="Ex: 1500">
+        </div>
+
+        <div class="champ">
+          <label>Justificatif (Photo)</label>
+          <input type="file" (change)="onFileSelected($event)" accept="image/*" class="input-file">
+        </div>
+
+      </div>
+
+      <div class="actions-formulaire">
+        <button type="submit" class="btn-bleu">+ Enregistrer la transaction</button>
+      </div>
+      
+    </form>
+  </div>
+</div>

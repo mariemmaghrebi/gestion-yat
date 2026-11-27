@@ -1,0 +1,167 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* Le fond de l'écran : BLANC */
+.login-container {
+  display: flex;
+  height: 100vh;
+  font-family: 'Inter', sans-serif;
+  background-color: #ffffff; /* Fond blanc pur */
+}
+
+/* --- PARTIE GAUCHE (Logo et Texte) --- */
+.login-gauche {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 60px;
+  background-color: #ffffff;
+}
+
+
+.icone-logo {
+  max-width: 300px;
+  height: auto;
+}
+
+.texte-presentation h1 {
+  font-size: 42px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  line-height: 1.2;
+  color: #0f172a; /* Texte foncé */
+}
+
+.texte-presentation p {
+  font-size: 18px;
+  color: #64748b; /* Gris foncé */
+  line-height: 1.6;
+  max-width: 400px;
+}
+
+/* --- PARTIE DROITE (Formulaire) --- */
+.login-droite {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-right: 60px;
+}
+
+/* La carte du formulaire avec le DÉGRADÉ */
+.carte-login {
+  /* Dégradé Bleu vers Violet */
+  background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #8b5cf6 100%);
+  padding: 50px 40px;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 20px 40px rgba(30, 58, 138, 0.3); /* Ombre bleutée */
+  text-align: center;
+  box-sizing: border-box;
+  color: white; /* Le texte à l'intérieur devient blanc */
+}
+
+.carte-login h2 {
+  color: white;
+  margin: 0 0 10px 0;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.sous-titre {
+  color: #e2e8f0; /* Gris très clair */
+  margin-bottom: 30px;
+  font-size: 14px;
+}
+
+.message-erreur {
+  background: #fee2e2;
+  color: #b91c1c;
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+/* Champs de saisie */
+.champ {
+  position: relative;
+  margin-bottom: 20px;
+  width: 100%;
+}
+
+.champ .icone {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 18px;
+  color: #64748b; /* Icônes grises dans les champs blancs */
+}
+
+/* Les champs restent blancs pour le contraste */
+.champ input {
+  width: 100%;
+  padding: 15px 15px 15px 45px;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  outline: none;
+  transition: 0.3s;
+  background: rgba(255, 255, 255, 0.95); /* Blanc légèrement transparent */
+  box-sizing: border-box; 
+  color: #0f172a;
+}
+
+.champ input::placeholder {
+  color: #94a3b8;
+}
+
+.champ input:focus {
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.3); /* Halo blanc au clic */
+}
+
+/* Bouton */
+.btn-connecter {
+  width: 100%;
+  padding: 15px;
+  background: #ffffff;
+  color: #1e3a8a; /* Texte bleu foncé */
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: 0.3s;
+  box-sizing: border-box;
+}
+
+.btn-connecter:hover { 
+  background: #f8fafc; /* Blanc cassé au survol */
+  transform: translateY(-2px);
+}
+
+.btn-connecter:disabled { 
+  background: #94a3b8; 
+  color: white;
+  cursor: not-allowed; 
+}
+
+/* Lien mot de passe oublié */
+.mot-de-passe-oublie {
+  display: block;
+  margin-top: 20px;
+  color: #e2e8f0;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: 0.2s;
+}
+
+.mot-de-passe-oublie:hover { 
+  color: white;
+  text-decoration: underline; 
+}

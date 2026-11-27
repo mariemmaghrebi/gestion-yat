@@ -1,0 +1,24 @@
+<div class="container">
+  <div class="entete">
+    <a routerLink="/vehicules/parc" class="btn-retour">← Retour au parc</a>
+    <h2>Ajouter un véhicule</h2>
+  </div>
+
+  <div class="card formulaire">
+    <form (ngSubmit)="ajouterVehicule()">
+      <div class="formulaire-vertical">
+        <div class="champ">
+          <label>Numéro de série / Immatriculation</label>
+          <input type="text" [(ngModel)]="nouveauVehicule.numeroSerie" name="numeroSerie" required placeholder="Ex: AA-123-BB">
+        </div>
+        <div class="champ">
+          <label>Marque / Modèle</label>
+          <input type="text" [(ngModel)]="nouveauVehicule.marque" name="marque" required placeholder="Ex: Toyota Hilux">
+        </div>
+      </div>
+      <div class="actions-formulaire">
+        <button type="submit" class="btn-bleu">+ Enregistrer le véhicule</button>
+      </div>
+    </form>
+  </div>
+</div>

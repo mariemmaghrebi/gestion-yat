@@ -1,0 +1,45 @@
+<div class="container">
+  
+  <!-- En-tête avec bouton retour (vers la liste des factures) -->
+  <div class="entete">
+    <a routerLink="/factures/liste" class="btn-retour">← Retour à la liste</a>
+    <h2>Ajouter une facture</h2>
+  </div>
+
+  <!-- Carte du formulaire -->
+  <div class="card formulaire">
+    <form (ngSubmit)="ajouterFacture()">
+      
+      <!-- Conteneur vertical pour un champ par ligne -->
+      <div class="formulaire-vertical">
+        
+        <div class="champ">
+          <label>Date</label>
+          <input type="date" [(ngModel)]="nouvelleFacture.date" name="date" required>
+        </div>
+
+        <div class="champ">
+          <label>Centre</label>
+          <input type="text" [(ngModel)]="nouvelleFacture.centre" name="centre" required placeholder="Ex: Centre A">
+        </div>
+
+        <div class="champ">
+          <label>Montant (Dt)</label>
+          <input type="number" [(ngModel)]="nouvelleFacture.montant" name="montant" required placeholder="Ex: 1500">
+        </div>
+
+        <div class="champ">
+          <label>Justificatif (Photo)</label>
+          <input type="file" (change)="onFileSelected($event)" accept="image/*" class="input-file">
+        </div>
+
+      </div>
+
+      <!-- Actions (Bouton) -->
+      <div class="actions-formulaire">
+        <button type="submit" class="btn-bleu">+ Enregistrer la facture</button>
+      </div>
+      
+    </form>
+  </div>
+</div>

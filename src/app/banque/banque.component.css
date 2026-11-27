@@ -1,0 +1,510 @@
+.container {
+    padding: 30px;
+    background-color: #f8fafc;
+    min-height: 100vh;
+    font-family: sans-serif;
+}
+
+.entete {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.sous-titre {
+    margin: 5px 0 0 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* Barre de recherche */
+.barre-outils {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.recherche {
+    position: relative;
+    width: 350px;
+}
+
+.recherche input {
+    width: 100%;
+    padding: 10px 10px 10px 38px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+}
+
+.icone-recherche {
+    position: absolute;
+    left: 12px;
+    top: 10px;
+    color: #94a3b8;
+}
+
+/* --- LES COULEURS DES BADGES (Ce que vous avez demandé) --- */
+.badge-type {
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.badge-facture {
+    background-color: #ffedd5;
+    /* Orange clair */
+    color: #ea580c;
+    /* Texte orange foncé */
+}
+
+.badge-transaction {
+    background-color: #dcfce7;
+    /* Vert clair */
+    color: #166534;
+    /* Texte vert foncé */
+}
+
+.badge-rouge {
+    background-color: #fee2e2;
+    /* Rouge clair */
+    color: #b91c1c;
+    /* Texte rouge foncé */
+}
+
+/* Couleurs des montants */
+.text-vert {
+    color: #10b981;
+    font-weight: bold;
+}
+
+.text-rouge {
+    color: #ef4444;
+    font-weight: bold;
+}
+
+/* Stats en bas */
+.stats-container {
+    display: flex;
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.carte-stat {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+}
+
+.carte-stat.orange {
+    background: #fff7ed;
+    border-color: #ffedd5;
+}
+
+.carte-stat.vert {
+    background: #f0fdf4;
+    border-color: #dcfce7;
+}
+
+.carte-stat.rouge {
+    background: #fef2f2;
+    border-color: #fee2e2;
+}
+
+.carte-stat .icone {
+    font-size: 24px;
+}
+
+.carte-stat .label {
+    display: block;
+    font-size: 13px;
+    color: #64748b;
+    font-weight: 500;
+}
+
+.carte-stat .valeur {
+    display: block;
+    font-size: 20px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+/* --- BADGES --- */
+.badge-type {
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-block;
+}
+
+/* Couleur Orange (Facture) */
+.badge-orange {
+    background-color: #ffedd5;
+    /* Orange très clair */
+    color: #ea580c;
+    /* Texte orange foncé */
+}
+
+/* Couleur Vert (Transaction) */
+.badge-vert {
+    background-color: #dcfce7;
+    /* Vert très clair */
+    color: #166534;
+    /* Texte vert foncé */
+}
+
+/* Couleur Rouge (Paiement, Charge) */
+.badge-rouge {
+    background-color: #fee2e2;
+    /* Rouge très clair */
+    color: #b91c1c;
+    /* Texte rouge foncé */
+}
+
+/* --- TEXTES DES MONTANTS --- */
+.text-vert {
+    color: #10b981;
+    font-weight: bold;
+}
+
+.text-orange {
+    color: #f59e0b;
+    font-weight: bold;
+}
+
+.text-rouge {
+    color: #ef4444;
+    font-weight: bold;
+}
+
+/* --- CARTES BASSES --- */
+.stats-container {
+    display: flex;
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.carte-stat {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+}
+
+.carte-stat.orange {
+    background: #fff7ed;
+    border-color: #ffedd5;
+}
+
+.carte-stat.vert {
+    background: #f0fdf4;
+    border-color: #dcfce7;
+}
+
+.carte-stat.rouge {
+    background: #fef2f2;
+    border-color: #fee2e2;
+}
+
+.carte-stat .icone {
+    font-size: 24px;
+}
+
+.carte-stat .label {
+    display: block;
+    font-size: 13px;
+    color: #64748b;
+    font-weight: 500;
+}
+
+.carte-stat .valeur {
+    display: block;
+    font-size: 20px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+/* Style de la barre de défilement (Scrollbar) */
+.card::-webkit-scrollbar {
+    width: 8px;
+}
+
+.card::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 4px;
+}
+
+.card::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+}
+
+.card::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+/* --- BARRE DE FILTRES --- */
+.barre-outils {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+  align-items: center;
+}
+
+.filtre-select, .filtre-date {
+  padding: 10px 15px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+  color: #334155;
+  background-color: white;
+  transition: border 0.2s;
+}
+
+.filtre-select:focus, .filtre-date:focus {
+  border-color: #3b82f6;
+}
+
+.btn-reset {
+  background: #e2e8f0;
+  color: #475569;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+  transition: 0.2s;
+}
+
+.btn-reset:hover {
+  background: #cbd5e1;
+}
+/* --- BARRE DE FILTRES AVANCÉS --- */
+.filtres-avances {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 25px;
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.champ-filtre {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 150px;
+}
+
+.champ-filtre label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+  margin-bottom: 5px;
+  text-transform: uppercase;
+}
+
+.champ-filtre input, 
+.champ-filtre select {
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  outline: none;
+  font-size: 14px;
+  color: #334155;
+  background-color: #f8fafc;
+}
+
+.champ-filtre input:focus, 
+.champ-filtre select:focus {
+  border-color: #3b82f6;
+  background: white;
+}
+
+.action-filtre { flex: 0; }
+
+.btn-reset {
+  background: #e2e8f0;
+  color: #475569;
+  border: none;
+  padding: 11px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  transition: 0.2s;
+  height: 100%;
+}
+.btn-reset:hover { background: #cbd5e1; }
+/* --- SCROLL DU TABLEAU --- */
+.tableau-scroll {
+  max-height: 400px;
+  overflow-y: auto;
+}
+.tableau-scroll::-webkit-scrollbar { width: 8px; }
+.tableau-scroll::-webkit-scrollbar-track { background: #f1f5f9; }
+.tableau-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 16px; text-align: left; border-bottom: 1px solid #f1f5f9; font-size: 14px; color: #334155; }
+th {
+  background: #f8fafc; color: #64748b; font-weight: 600; text-transform: uppercase; font-size: 12px;
+  position: sticky; top: 0; z-index: 10;
+}
+tbody tr:hover { background-color: #f8fafc; }
+/* --- MODALE (POPUP) --- */
+.modale-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modale-contenu {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  width: 400px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.modale-contenu h3 {
+  margin-top: 0;
+  color: #1e3a8a;
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.modale-boutons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 15px;
+  margin-top: 25px;
+  border-top: 1px solid #e2e8f0;
+  padding-top: 20px;
+}
+
+.btn-fermer {
+  background-color: #e5e7eb;
+  color: #374151;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.btn-fermer:hover {
+  background-color: #d1d5db;
+}
+
+/* Champs dans la modale */
+.champ {
+  display: flex;
+  flex-direction: column;
+}
+
+.champ label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #475569;
+  margin-bottom: 5px;
+}
+
+.champ input, .champ select {
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+  color: #1e293b;
+  background: #f8fafc;
+  transition: all 0.3s ease;
+}
+
+.champ input:focus, .champ select:focus {
+  border-color: #3b82f6;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+/* --- BOUTONS SOUS LES FILTRES --- */
+.filtres-avances {
+  display: flex;
+  flex-wrap: wrap; /* Permet le passage à la ligne */
+  gap: 15px;
+  margin-bottom: 25px;
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  align-items: flex-end;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.champ-filtre {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 150px;
+}
+
+.action-filtre {
+  flex: 0 0 100%; /* Force à passer sur une nouvelle ligne */
+  display: flex;
+  justify-content: flex-end; /* Aligne les boutons à droite */
+  margin-top: 10px;
+}
+
+/* Style des boutons */
+.btn-reset {
+  background: #e2e8f0;
+  color: #475569;
+  border: none;
+  padding: 11px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  transition: 0.2s;
+}
+.btn-reset:hover { background: #cbd5e1; }
+
+.btn-export {
+  background-color: #ef4444;
+  color: white;
+  border: none;
+  padding: 11px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  transition: 0.2s;
+}
+.btn-export:hover { background-color: #dc2626; }

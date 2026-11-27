@@ -1,0 +1,187 @@
+<div class="container">
+  <!-- EN-TÊTE -->
+   <div class="entete">
+    <div>
+      <h2>Factures</h2>
+    </div>
+    <div style="display: flex; gap: 10px;">
+      <button class="btn-bleu" style="background-color: #ef4444;" (click)="ouvrirModaleExport()">📄 Exporter PDF</button>
+      <button class="btn-bleu" (click)="ouvrirModaleAjout()">+ Ajouter une facture</button>
+    </div>
+  </div>
+
+  <!-- BARRE DE FILTRES AVANCÉS -->
+  <div class="filtres-avances">
+    <div class="champ-filtre">
+      <label>N° Facture</label>
+      <input type="text" placeholder="Ex: FYA..." [(ngModel)]="filtreNumero">
+    </div>
+
+    <div class="champ-filtre">
+      <label>Centre</label>
+      <select [(ngModel)]="filtreCentre">
+        <option value="">Tous les centres</option>
+        <option *ngFor="let c of centres" [value]="c.nom">{{ c.nom }}</option>
+      </select>
+    </div>
+
+    <div class="champ-filtre">
+      <label>Du</label>
+      <input type="date" [(ngModel)]="filtreDateDebut">
+    </div>
+
+    <div class="champ-filtre">
+      <label>Au</label>
+      <input type="date" [(ngModel)]="filtreDateFin">
+    </div>
+
+    <div class="champ-filtre action-filtre">
+      <button class="btn-reset" (click)="filtreNumero=''; filtreCentre=''; filtreDateDebut=''; filtreDateFin=''">
+        Réinitialiser
+      </button>
+    </div>
+  </div>
+
+  <!-- TABLEAU -->
+  <div class="card tableau-container">
+    <table>
+      <thead>
+        <tr>
+          <th>N° Facture</th>
+          <th>Centre</th>
+          <th>Date</th>
+          <th>Montant</th>
+          
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let facture of facturesFiltrees; let i = index">
+          <td><strong>{{ facture.numeroFacture }}</strong></td>
+          <td>{{ facture.centre }}</td>
+          <td>{{ facture.date }}</td>
+          <td>{{ facture.montant }} Dt</td>
+        
+          <td class="actions-cell">
+            <button (click)="ouvrirModaleModif(facture)" title="Modifier">✏️</button>
+            <button (click)="supprimerFacture(facture._id)" class="btn-supprimer" title="Supprimer">🗑️</button>
+          </td>
+        </tr>
+        <tr *ngIf="facturesFiltrees.length === 0">
+          <td colspan="6" style="text-align: center; padding: 30px; color: #64748b;">Aucune facture trouvée avec ces filtres.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- CARTES D'INFORMATION -->
+  <div class="infos-container">
+    <div class="carte-info">
+      <span class="icone">🧾</span>
+      <div>
+        <span class="label">Nombre de factures</span>
+        <span class="valeur">{{ factures.length }}</span>
+      </div>
+    </div>
+    <div class="carte-info">
+      <span class="icone">💰</span>
+      <div>
+        <span class="label">Total des factures</span>
+        <span class="valeur">{{ totalFactures }} Dt</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- ========================================== -->
+<!-- MODALES                                    -->
+<!-- ========================================== -->
+
+<!-- 1. POPUP D'AJOUT DE FACTURE -->
+<div class="modale-overlay" *ngIf="afficherModaleAjout">
+  <div class="modale-contenu" style="width: 450px;">
+    <h3>Ajouter une facture</h3>
+    
+    <div class="formulaire-vertical" style="margin-top: 20px;">
+      <div class="champ">
+        <label>Date</label>
+        <input type="date" [(ngModel)]="nouvelleFacture.date">
+      </div>
+      <!-- REMPLACEMENT PAR UNE LISTE DÉROULANTE -->
+      <div class="champ">
+        <label>Centre</label>
+        <select [(ngModel)]="nouvelleFacture.centre">
+          <option value="">-- Sélectionner un centre --</option>
+          <option *ngFor="let c of centres" [value]="c.nom">{{ c.nom }}</option>
+        </select>
+      </div>
+      <div class="champ">
+        <label>Montant (Dt)</label>
+        <input type="number" [(ngModel)]="nouvelleFacture.montant" placeholder="Ex: 1500">
+      </div>
+     
+    </div>
+
+    <div class="modale-boutons" style="margin-top: 25px;">
+      <button class="btn-fermer" (click)="fermerModaleAjout()">Annuler</button>
+      <button class="btn-bleu" (click)="ajouterFacture()">+ Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<!-- 2. POPUP DE MODIFICATION DE FACTURE -->
+<div class="modale-overlay" *ngIf="afficherModaleModif">
+  <div class="modale-contenu" style="width: 500px;">
+    <h3>Modifier la facture {{ factureEnModification?.numeroFacture }}</h3>
+    
+    <div class="formulaire-vertical" style="margin-top: 20px;">
+      <div class="champ">
+        <label>Date</label>
+        <input type="date" [(ngModel)]="factureEnModification.date">
+      </div>
+      <!-- REMPLACEMENT PAR UNE LISTE DÉROULANTE -->
+      <div class="champ">
+        <label>Centre</label>
+        <select [(ngModel)]="factureEnModification.centre">
+          <option value="">-- Sélectionner un centre --</option>
+          <option *ngFor="let c of centres" [value]="c.nom">{{ c.nom }}</option>
+        </select>
+      </div>
+      <div class="champ">
+        <label>Montant (Dt)</label>
+        <input type="number" [(ngModel)]="factureEnModification.montant">
+      </div>
+      
+    </div>
+
+    <div class="modale-boutons" style="margin-top: 25px;">
+      <button class="btn-fermer" (click)="fermerModaleModif()">Annuler</button>
+      <button class="btn-bleu" (click)="sauvegarderModification()">Enregistrer</button>
+    </div>
+  </div>
+</div>
+<!-- 3. POPUP EXPORT PDF -->
+<div class="modale-overlay" *ngIf="afficherModaleExport">
+  <div class="modale-contenu" style="width: 400px;">
+    <h3>Exporter en PDF</h3>
+    <p style="color: #64748b; font-size: 14px; margin-bottom: 20px;">Sélectionnez la période pour l'exportation.</p>
+    
+    <div style="display: flex; flex-direction: column; gap: 15px; text-align: left;">
+      <div class="champ">
+        <label>Date de début (optionnel)</label>
+        <input type="date" [(ngModel)]="dateDebutExport">
+      </div>
+      <div class="champ">
+        <label>Date de fin (optionnel)</label>
+        <input type="date" [(ngModel)]="dateFinExport">
+      </div>
+    </div>
+
+    <div class="modale-boutons" style="margin-top: 25px;">
+      <button class="btn-fermer" (click)="fermerModaleExport()">Annuler</button>
+      <button class="btn-bleu" style="background-color: #ef4444;" (click)="exporterPDF()">Télécharger le PDF</button>
+    </div>
+  </div>
+</div>

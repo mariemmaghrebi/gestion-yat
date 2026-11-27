@@ -1,0 +1,7 @@
+.contenu-principal {
+  transition: margin-left 0.3s ease;
+}
+/* Si le menu est affiché, on décale le contenu de 250px (la largeur du menu) */
+.contenu-principal.avec-sidebar {
+  margin-left: 250px; 
+}

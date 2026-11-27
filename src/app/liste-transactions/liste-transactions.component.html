@@ -1,0 +1,196 @@
+<div class="container">
+    <div class="entete">
+      <div>
+          <h2>Paiement Factures</h2>
+          <p class="sous-titre">Gestion des transactions</p>
+      </div>
+      <div style="display: flex; gap: 10px;">
+          <button class="btn-bleu" style="background-color: #ef4444;" (click)="ouvrirModaleExport()">📄 Exporter PDF</button>
+          <button class="btn-bleu" (click)="ouvrirModaleAjout()">+ Ajouter une transaction</button>
+      </div>
+  </div>
+
+  <!-- BARRE DE FILTRES AVANCÉS -->
+  <div class="filtres-avances">
+    <div class="champ-filtre">
+      <label>N° Transaction</label>
+      <input type="text" placeholder="Ex: TYA..." [(ngModel)]="filtreNumero">
+    </div>
+
+    <div class="champ-filtre">
+      <label>Type</label>
+      <select [(ngModel)]="filtreType">
+        <option value="Tous">Tous les types</option>
+        <option value="Virement">Virement</option>
+        <option value="Espéce">Espéce</option>
+      </select>
+    </div>
+
+    <div class="champ-filtre">
+      <label>Du</label>
+      <input type="date" [(ngModel)]="filtreDateDebut">
+    </div>
+
+    <div class="champ-filtre">
+      <label>Au</label>
+      <input type="date" [(ngModel)]="filtreDateFin">
+    </div>
+
+    <div class="champ-filtre action-filtre">
+      <button class="btn-reset" (click)="filtreNumero=''; filtreType='Tous'; filtreDateDebut=''; filtreDateFin=''">
+        Réinitialiser
+      </button>
+    </div>
+  </div>
+
+  <!-- TABLEAU -->
+  <div class="card tableau-container">
+      <table>
+          <thead>
+              <tr>
+                  <th>#</th>
+                  <th>N° Transaction</th>
+                  <th>Date</th>
+                  <th>Type</th>
+                  <th>Montant</th>
+                  <th>Actions</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr *ngFor="let t of transactionsFiltrees; let i = index">
+                  <td>{{ i + 1 }}</td>
+                  <td><strong>{{ t.numeroTransaction }}</strong></td>
+                  <td>{{ t.date }}</td>
+                  <td>
+                      <span class="badge"
+                          [ngClass]="{'virement': t.type === 'Virement', 'espece': t.type === 'Espéce'}">
+                          {{ t.type }}
+                      </span>
+                  </td>
+                  <td style="font-weight: bold; color: #00ad23;">+{{ t.montant }} Dt</td>
+                  <td class="actions-cell">
+                      <button (click)="ouvrirModaleModif(t)" title="Modifier">✏️</button>
+                      <button (click)="supprimerTransaction(t._id)" class="btn-supprimer" title="Supprimer">🗑️</button>
+                  </td>
+              </tr>
+              <tr *ngIf="transactionsFiltrees.length === 0">
+                  <td colspan="6" style="text-align: center; padding: 30px;">Aucune transaction trouvée.</td>
+              </tr>
+          </tbody>
+      </table>
+  </div>
+
+  <!-- CARTES STATISTIQUES -->
+  <div class="infos-container">
+      <!-- Total Espèces -->
+      <div class="carte-info">
+          <span class="icone">💸</span>
+          <div>
+              <span class="label">Total des Espéces ({{ nbEspeces }})</span>
+              <span class="valeur">{{ totalEspeces }} Dt</span>
+          </div>
+      </div>
+      
+      <!-- Total Virements -->
+      <div class="carte-info">
+          <span class="icone">🏦</span>
+          <div>
+              <span class="label">Total des Virements ({{ nbVirements }})</span>
+              <span class="valeur">{{ totalVirements }} Dt</span>
+          </div>
+      </div>
+
+      <!-- NOUVEAU : Total Général -->
+      <div class="carte-info" style="background-color: #f0fdf4; border-color: #dcfce7;">
+          <span class="icone">💰</span>
+          <div>
+              <span class="label" style="color: #166534;">Total Général</span>
+              <span class="valeur" style="color: #166534;">{{ totalGeneral }} Dt</span>
+          </div>
+      </div>
+  </div>
+
+</div>
+
+<!-- ========================================== -->
+<!-- MODALES                                    -->
+<!-- ========================================== -->
+
+<!-- 1. POPUP D'AJOUT DE TRANSACTION -->
+<div class="modale-overlay" *ngIf="afficherModaleAjout">
+  <div class="modale-contenu" style="width: 450px;">
+      <h3>Ajouter une transaction</h3>
+      <div class="formulaire-vertical" style="margin-top: 20px;">
+          <div class="champ">
+              <label>Type</label>
+              <select [(ngModel)]="nouvelleTransaction.type">
+                  <option value="Virement">Virement</option>
+                  <option value="Espéce">Espéce</option>
+              </select>
+          </div>
+          <div class="champ">
+              <label>Date</label>
+              <input type="date" [(ngModel)]="nouvelleTransaction.date">
+          </div>
+          <div class="champ">
+              <label>Montant (Dt)</label>
+              <input type="number" [(ngModel)]="nouvelleTransaction.montant" placeholder="Ex: 1500">
+          </div>
+      </div>
+      <div class="modale-boutons" style="margin-top: 25px;">
+          <button class="btn-fermer" (click)="fermerModaleAjout()">Annuler</button>
+          <button class="btn-bleu" (click)="ajouterTransaction()">+ Enregistrer</button>
+      </div>
+  </div>
+</div>
+
+<!-- 2. POPUP DE MODIFICATION DE TRANSACTION -->
+<div class="modale-overlay" *ngIf="afficherModaleModif">
+  <div class="modale-contenu" style="width: 500px;">
+      <h3>Modifier la transaction</h3>
+      <div class="formulaire-vertical" style="margin-top: 20px;">
+          <div class="champ">
+              <label>Type</label>
+              <select [(ngModel)]="transactionEnModification.type">
+                  <option value="Virement">Virement</option>
+                  <option value="Espéce">Espéce</option>
+              </select>
+          </div>
+          <div class="champ">
+              <label>Date</label>
+              <input type="date" [(ngModel)]="transactionEnModification.date">
+          </div>
+          <div class="champ">
+              <label>Montant (Dt)</label>
+              <input type="number" [(ngModel)]="transactionEnModification.montant">
+          </div>
+      </div>
+      <div class="modale-boutons" style="margin-top: 25px;">
+          <button class="btn-fermer" (click)="fermerModaleModif()">Annuler</button>
+          <button class="btn-bleu" (click)="sauvegarderModification()">Enregistrer</button>
+      </div>
+  </div>
+</div>
+<!-- 3. POPUP EXPORT PDF -->
+<div class="modale-overlay" *ngIf="afficherModaleExport">
+  <div class="modale-contenu" style="width: 400px;">
+    <h3>Exporter en PDF</h3>
+    <p style="color: #64748b; font-size: 14px; margin-bottom: 20px;">Sélectionnez la période pour l'exportation.</p>
+    
+    <div style="display: flex; flex-direction: column; gap: 15px; text-align: left;">
+      <div class="champ">
+        <label>Date de début (optionnel)</label>
+        <input type="date" [(ngModel)]="dateDebutExport">
+      </div>
+      <div class="champ">
+        <label>Date de fin (optionnel)</label>
+        <input type="date" [(ngModel)]="dateFinExport">
+      </div>
+    </div>
+
+    <div class="modale-boutons" style="margin-top: 25px;">
+      <button class="btn-fermer" (click)="fermerModaleExport()">Annuler</button>
+      <button class="btn-bleu" style="background-color: #ef4444;" (click)="exporterPDF()">Télécharger le PDF</button>
+    </div>
+  </div>
+</div>

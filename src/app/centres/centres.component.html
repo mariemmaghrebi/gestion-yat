@@ -1,0 +1,67 @@
+<div class="container">
+  <!-- EN-TÊTE -->
+  <div class="entete">
+    <div>
+      <h2>Centres</h2>
+      <p class="sous-titre">Gestion des centres ({{ centres.length }})</p>
+    </div>
+    <button class="btn-bleu btn-ajout" (click)="ouvrirModaleAjout()">
+      <span class="icone-btn">+</span> Ajouter un centre
+    </button>
+  </div>
+
+  <!-- GRILLE DES CENTRES -->
+  <div class="centres-grid">
+    <div class="centre-card" *ngFor="let c of centres">
+      
+      <div class="centre-header">
+        <div class="centre-icon">🏢</div>
+        <div class="centre-actions">
+          <button class="btn-icon" (click)="ouvrirModaleModif(c)" title="Modifier">✏️</button>
+          <button class="btn-icon btn-supprimer" (click)="supprimerCentre(c._id)" title="Supprimer">🗑️</button>
+        </div>
+      </div>
+
+      <h3>{{ c.nom }}</h3>
+      
+    </div>
+    
+    <div *ngIf="centres.length === 0" style="grid-column: 1 / -1; text-align: center; color: #64748b; padding: 40px;">
+      Aucun centre enregistré pour le moment.
+    </div>
+  </div>
+</div>
+
+<!-- MODALE D'AJOUT -->
+<div class="modale-overlay" *ngIf="afficherModaleAjout">
+  <div class="modale-contenu">
+    <h3>Ajouter un centre</h3>
+    <div class="formulaire-vertical" style="margin-top: 20px;">
+      <div class="champ">
+        <label>Nom du centre</label>
+        <input type="text" [(ngModel)]="nouveauCentre.nom" placeholder="Ex: Centre Ariana">
+      </div>
+    </div>
+    <div class="modale-boutons" style="margin-top: 25px;">
+      <button class="btn-fermer" (click)="fermerModaleAjout()">Annuler</button>
+      <button class="btn-bleu" (click)="ajouterCentre()">+ Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODALE DE MODIFICATION -->
+<div class="modale-overlay" *ngIf="afficherModaleModif">
+  <div class="modale-contenu">
+    <h3>Modifier le centre</h3>
+    <div class="formulaire-vertical" style="margin-top: 20px;">
+      <div class="champ">
+        <label>Nom du centre</label>
+        <input type="text" [(ngModel)]="centreEnModification.nom">
+      </div>
+    </div>
+    <div class="modale-boutons" style="margin-top: 25px;">
+      <button class="btn-fermer" (click)="fermerModaleModif()">Annuler</button>
+      <button class="btn-bleu" (click)="sauvegarderModif()">Enregistrer</button>
+    </div>
+  </div>
+</div>
