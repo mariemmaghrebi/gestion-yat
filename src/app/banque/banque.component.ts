@@ -12,7 +12,7 @@ import autoTable from 'jspdf-autotable';
   styleUrl: './banque.component.css'
 })
 export class BanqueComponent implements OnInit {
-  apiUrl = 'http://localhost:3000/api/banque';
+  apiUrl = 'https://backend-gestion-yat.onrender.com/api/banque';
   mouvements: any[] = [];
   
   // --- FILTRES ---

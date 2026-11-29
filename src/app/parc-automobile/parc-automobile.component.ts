@@ -14,7 +14,7 @@ import autoTable from 'jspdf-autotable';
   styleUrl: './parc-automobile.component.css'
 })
 export class ParcAutomobileComponent implements OnInit {
-  apiUrl = 'http://localhost:3000/api/vehicules';
+  apiUrl = 'https://backend-gestion-yat.onrender.com/api/vehicules';
   vehicules: any[] = [];
   vehiculeSelectionne: any = null;
   centres: any[] = []; // Pour la liste déroulante
@@ -84,7 +84,7 @@ export class ParcAutomobileComponent implements OnInit {
   }
 
   chargerCentres() {
-    this.http.get<any[]>('http://localhost:3000/api/centres').subscribe(data => {
+    this.http.get<any[]>('https://backend-gestion-yat.onrender.com/api/centres').subscribe(data => {
       this.centres = data;
     });
   }

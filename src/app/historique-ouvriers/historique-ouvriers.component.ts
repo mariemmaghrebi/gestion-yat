@@ -12,9 +12,9 @@ import autoTable from 'jspdf-autotable';
   styleUrl: './historique-ouvriers.component.css'
 })
 export class HistoriqueOuvriersComponent implements OnInit {
-  apiUrl = 'http://localhost:3000/api/historique-ouvriers';
-  apiCentresUrl = 'http://localhost:3000/api/centres';
-  apiHistoriqueCentresUrl = 'http://localhost:3000/api/historique-centres';
+  apiUrl = 'https://backend-gestion-yat.onrender.com/api/historique-ouvriers';
+  apiCentresUrl = 'https://backend-gestion-yat.onrender.com/api/centres';
+  apiHistoriqueCentresUrl = 'https://backend-gestion-yat.onrender.com/api/historique-centres';
 
   // Gestion des onglets
   ongletActif: string = 'ouvriers'; // 'ouvriers' ou 'centres'

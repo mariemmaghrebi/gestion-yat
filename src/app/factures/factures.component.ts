@@ -12,7 +12,7 @@ import { RouterModule,Router } from '@angular/router';
   styleUrl: './factures.component.css'
 })
 export class FacturesComponent implements OnInit {
-  apiUrl = 'http://localhost:3000/api/factures';
+  apiUrl = 'https://backend-gestion-yat.onrender.com/api/factures';
   factures: any[] = [];
 
   // Variable pour le formulaire

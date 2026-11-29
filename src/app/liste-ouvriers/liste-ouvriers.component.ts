@@ -14,8 +14,8 @@ import { RouterModule } from '@angular/router';
 export class ListeOuvriersComponent implements OnInit {
   tousLesOuvriers: any[] = [];
   centres: any[] = []; 
-  apiUrl = 'http://localhost:3000/api/ouvriers';
-  apiCentresUrl = 'http://localhost:3000/api/centres';
+  apiUrl = 'https://backend-gestion-yat.onrender.com/api/ouvriers';
+  apiCentresUrl = 'https://backend-gestion-yat.onrender.com/api/centres';
 
   termeRecherche: string = '';
   filtreStatut: string = 'actif';

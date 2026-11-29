@@ -14,7 +14,7 @@ import autoTable from 'jspdf-autotable';
 })
 export class DetailOuvrierComponent implements OnInit {
   ouvrier: any = null;
-  apiUrl = 'http://localhost:3000/api/ouvriers';
+  apiUrl = 'https://backend-gestion-yat.onrender.com/api/ouvriers';
   
   // Modales
   afficherModalePrime: boolean = false;

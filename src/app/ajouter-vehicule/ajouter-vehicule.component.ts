@@ -12,7 +12,7 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './ajouter-vehicule.component.css'
 })
 export class AjouterVehiculeComponent {
-  apiUrl = 'http://localhost:3000/api/vehicules';
+  apiUrl = 'https://backend-gestion-yat.onrender.com/api/vehicules';
   nouveauVehicule = { numeroSerie: '', marque: '' };
 
   constructor(private http: HttpClient, private router: Router) {}

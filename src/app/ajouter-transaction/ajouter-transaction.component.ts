@@ -12,7 +12,7 @@ import { Router, RouterModule } from '@angular/router';
   styleUrl: './ajouter-transaction.component.css'
 })
 export class AjouterTransactionComponent {
-  apiUrl = 'http://localhost:3000/api/transactions';
+  apiUrl = 'https://backend-gestion-yat.onrender.com/api/transactions';
   
   nouvelleTransaction = {
     type: 'Virement',

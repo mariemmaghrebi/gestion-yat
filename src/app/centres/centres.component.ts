@@ -11,7 +11,7 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './centres.component.css'
 })
 export class CentresComponent implements OnInit {
-  apiUrl = 'http://localhost:3000/api/centres';
+  apiUrl = 'https://backend-gestion-yat.onrender.com/api/centres';
   centres: any[] = [];
 
   // Modales

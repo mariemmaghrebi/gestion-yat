@@ -13,8 +13,8 @@ import autoTable from 'jspdf-autotable';
   styleUrl: './liste-factures.component.css'
 })
 export class ListeFacturesComponent implements OnInit {
-  apiUrl = 'http://localhost:3000/api/factures';
-  apiCentresUrl = 'http://localhost:3000/api/centres';
+  apiUrl = 'https://backend-gestion-yat.onrender.com/api/factures';
+  apiCentresUrl = 'https://backend-gestion-yat.onrender.com/api/centres';
   factures: any[] = [];
   centres: any[] = []; 
 

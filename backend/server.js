@@ -4,13 +4,14 @@ const cors = require('cors');
 const multer = require('multer');
 const path = require('path');
 const app = express();
+const PORT = process.env.PORT || 3000;
+
 app.use(cors());
 app.use(express.json()); 
 
-mongoose.connect('mongodb://127.0.0.1:27017/polina_db')
+mongoose.connect(process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/polina_db')
   .then(() => console.log('✅ Connecté à MongoDB'))
   .catch(err => console.error('❌ Erreur:', err));
-
 // --- SCHEMA DE L'HISTORIQUE ---
 const historiqueSchema = new mongoose.Schema({
   date: { type: String, required: true },
@@ -779,4 +780,4 @@ app.delete('/api/centres/:id', async (req, res) => {
   }
 });
 
-app.listen(3000, () => console.log(`🚀 Backend sur http://localhost:3000`));
+app.listen(PORT, () => console.log(`🚀 Backend sur le port ${PORT}`));

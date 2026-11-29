@@ -25,7 +25,7 @@ export class LoginComponent {
     }
 
     this.isLoading = true;
-    this.http.post<any>('http://localhost:3000/api/login', this.credentials).subscribe({
+    this.http.post<any>('https://backend-gestion-yat.onrender.com/api/login', this.credentials).subscribe({
       next: (res) => {
         // On stocke le token dans le localStorage pour le réutiliser plus tard
         localStorage.setItem('token', res.token);

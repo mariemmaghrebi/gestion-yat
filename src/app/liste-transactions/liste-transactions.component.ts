@@ -14,7 +14,7 @@ import autoTable from 'jspdf-autotable';
   styleUrl: './liste-transactions.component.css'
 })
 export class ListeTransactionsComponent implements OnInit {
-  apiUrl = 'http://localhost:3000/api/transactions';
+  apiUrl = 'https://backend-gestion-yat.onrender.com/api/transactions';
   transactions: any[] = [];
 
   // --- FILTRES AVANCÉS ---
